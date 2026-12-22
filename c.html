@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN checker: read any Indian company number</title>
+<meta name="description" content="Paste a list of CINs and LLPINs and see what each one means: listed or unlisted, state, year, company type, and exactly what is wrong when one fails.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/dir-c.css?v=1">
+<script>
+  try {
+    var saved = localStorage.getItem('cin-theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#checker">Skip to the checker</a>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand__name">CIN checker</span>
+    </a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#how">How a CIN works</a>
+      <a href="#limits">Limits</a>
+      <button class="theme" type="button" id="theme" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path class="theme__sun" d="M12 4.5v-2M12 21.5v-2M4.5 12h-2M21.5 12h-2M6.7 6.7 5.3 5.3M18.7 18.7l-1.4-1.4M17.3 6.7l1.4-1.4M5.3 18.7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle class="theme__sun" cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <path class="theme__moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">For CAs, lawyers and anyone checking a counterparty</p>
+      <h1>Paste a CIN.<br>Read the company.</h1>
+      <p class="lede">One per line, CINs and LLPINs. Every character is checked against the format MCA issues, and each part is read back in plain English. It runs in your browser, so it takes a second and sends nothing anywhere.</p>
+    </div>
+  </section>
+
+  <section id="checker" class="wrap">
+    <form class="panel" id="form" novalidate>
+      <label class="panel__label" for="numbers">Numbers to check</label>
+      <textarea id="numbers" name="numbers" class="panel__input" rows="5" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="U72900MH2016PTC281055&#10;L17110MH1973PLC019786&#10;AAB-1234" aria-describedby="panel-hint"></textarea>
+      <div class="panel__foot">
+        <div class="panel__actions">
+          <button class="btn btn--primary" type="submit">Check numbers</button>
+          <button class="btn btn--quiet" type="button" id="clear">Clear</button>
+        </div>
+        <p class="panel__count" id="panel-hint"><span id="count">0</span> numbers</p>
+      </div>
+    </form>
+
+    <div class="examples">
+      <span class="examples__label">Try</span>
+      <button type="button" class="chip" data-example="listed">a listed company</button>
+      <button type="button" class="chip" data-example="private">a private company</button>
+      <button type="button" class="chip" data-example="opc">a one person company</button>
+      <button type="button" class="chip" data-example="llp">an LLPIN</button>
+      <button type="button" class="chip" data-example="typo">a number with a typo</button>
+      <button type="button" class="chip" data-example="mixed">a mixed list</button>
+    </div>
+
+    <div id="results" class="results" aria-live="polite"></div>
+  </section>
+
+  <section id="how" class="band">
+    <div class="wrap">
+      <h2>Six parts, in a fixed order.</h2>
+      <p class="band__lede">Every CIN carries the same six blocks. Learn them once and a letterhead tells you what kind of company you are dealing with before you look anything up. Take <b>L17110MH1973PLC019786</b> apart:</p>
+      <ol class="parts">
+        <li class="part">
+          <span class="part__chars">L</span>
+          <span class="part__name">Listing</span>
+          <p class="part__text">L means the shares are listed on a recognised stock exchange. U means they are not. Nearly every private company starts with U, because a private company cannot list.</p>
+        </li>
+        <li class="part">
+          <span class="part__chars">17110</span>
+          <span class="part__name">Activity</span>
+          <p class="part__text">A five-digit National Industrial Classification code for the main activity at registration. It can be years behind what the company actually does now.</p>
+        </li>
+        <li class="part">
+          <span class="part__chars">MH</span>
+          <span class="part__name">State</span>
+          <p class="part__text">Two letters for the Registrar of Companies holding the file. Usually the state, not always: Pune, Coimbatore and, since February 2026, Delhi-II, Mumbai-II, Nagpur, Noida and Kolkata-II have codes of their own.</p>
+        </li>
+        <li class="part">
+          <span class="part__chars">1973</span>
+          <span class="part__name">Incorporated</span>
+          <p class="part__text">The year of incorporation. It never changes, not on conversion and not on a move to another state.</p>
+        </li>
+        <li class="part">
+          <span class="part__chars">PLC</span>
+          <span class="part__name">Type</span>
+          <p class="part__text">The class of company: private, public, one person, Section 8, government, unlimited liability, or a subsidiary of a foreign company.</p>
+        </li>
+        <li class="part">
+          <span class="part__chars">019786</span>
+          <span class="part__name">Registration</span>
+          <p class="part__text">The serial the Registrar allotted. Two companies of the same type, registered in the same state in the same year, differ only here.</p>
+        </li>
+      </ol>
+      <ul class="notes">
+        <li>A CIN changes when a company lists or delists, converts from private to public, or moves its registered office to another state. A change of name does not change it.</li>
+        <li>An LLPIN is not a CIN. Three letters, a hyphen and four digits, and it carries no state, year or class.</li>
+        <li>MCA has not published a formal specification of the CIN. The parts above are what the numbers in the register show.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits" class="band band--plain">
+    <div class="wrap limits">
+      <h2>What this page cannot tell you</h2>
+      <div class="limits__grid">
+        <div class="limit">
+          <h3>Whether the company exists</h3>
+          <p>A well-formed number can belong to a company that was struck off years ago, or to no company at all. Only MCA master data answers that.</p>
+        </div>
+        <div class="limit">
+          <h3>Whether it is active, and who runs it</h3>
+          <p>Directors, filing history, charges and status all live in the register, not in the number. This page reads the number.</p>
+        </div>
+        <div class="limit">
+          <h3>What the company really does</h3>
+          <p>The activity code is fixed when the CIN is issued. A company can change its business without changing its CIN.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p class="foot__built">Built by <b>Sourabh Yadav</b> for the FileSure take-home project.</p>
+    <p class="foot__meta">Set in Newsreader and Public Sans. No lookups, no tracking, nothing leaves the browser. Format checks only.</p>
+  </div>
+</footer>
+
+<script type="module" src="assets/app.js?v=4"></script>
+</body>
+</html>
