@@ -1,4 +1,4 @@
-import { parseAll, toCsv, MAX_ENTRIES } from './cin.js?v=3';
+import { parseAll, toCsv, MAX_ENTRIES } from './cin.js?v=4';
 
 const input = document.getElementById('numbers');
 const form = document.getElementById('form');
