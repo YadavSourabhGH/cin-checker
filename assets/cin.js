@@ -246,7 +246,7 @@ function cinResult(value, raw, line, today) {
     fields.push({
       label: 'Activity code',
       value: activity,
-      note: 'The NIC code recorded at incorporation. This page does not name the industry: MCA has used more than one edition of the NIC tables, and the same digits mean different things in each.',
+      note: 'The NIC code recorded at incorporation. The industry is not read from it.',
       part: 'activity',
     });
     fields.push({ label: 'Registration number', value: registration, part: 'registration' });

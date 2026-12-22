@@ -109,7 +109,7 @@ function summary(counts) {
   const bits = [`<strong>${plural(counts.total, 'number')}</strong>`];
   if (counts.valid) bits.push(`<span><i class="dot dot--ok"></i>${counts.valid} valid</span>`);
   if (counts.invalid) bits.push(`<span><i class="dot dot--bad"></i>${counts.invalid} to fix</span>`);
-  if (counts.llp) bits.push(`<span>${counts.llp} of them an LLPIN</span>`);
+  if (counts.llp) bits.push(`<span>${counts.llp} LLPIN${counts.llp === 1 ? '' : 's'}</span>`);
   return `<div class="summary">
     <p class="summary__counts">${bits.join('')}</p>
     <div class="summary__actions">
@@ -145,6 +145,12 @@ function render() {
   results.innerHTML = html;
 }
 
+function grow() {
+  input.style.height = 'auto';
+  const max = Math.round(window.innerHeight * 0.46);
+  input.style.height = `${Math.min(Math.max(input.scrollHeight, 150), Math.max(max, 150))}px`;
+}
+
 function updateCount() {
   const lines = input.value.split(/[\n\r,;\t]+/).filter((line) => line.trim()).length;
   count.textContent = String(lines);
@@ -152,6 +158,7 @@ function updateCount() {
 
 let timer = null;
 input.addEventListener('input', () => {
+  grow();
   updateCount();
   clearTimeout(timer);
   timer = setTimeout(render, 220);
@@ -165,6 +172,7 @@ form.addEventListener('submit', (event) => {
 
 clearButton.addEventListener('click', () => {
   input.value = '';
+  grow();
   updateCount();
   render();
   input.focus();
@@ -182,9 +190,11 @@ document.querySelector('.examples').addEventListener('click', (event) => {
   const chip = event.target.closest('[data-example]');
   if (!chip) return;
   input.value = EXAMPLES[chip.dataset.example] ?? '';
+  grow();
   updateCount();
   render();
-  input.focus();
+  input.focus({ preventScroll: true });
+  input.scrollTop = 0;
 });
 
 results.addEventListener('click', async (event) => {
