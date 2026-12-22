@@ -12,7 +12,7 @@ export const STATE_CODES = {
   BR: { name: 'Bihar' },
   CH: { name: 'Chandigarh' },
   CT: { name: 'Chhattisgarh' },
-  CG: { name: 'Chhattisgarh', note: 'MCA issues CT for new companies; CG appears on some CINs.' },
+  CG: { name: 'Chhattisgarh', note: 'MCA issues CT for Chhattisgarh. This page accepts CG as well.' },
   DD: { name: 'Daman and Diu', note: 'Now part of the Dadra and Nagar Haveli and Daman and Diu union territory.' },
   DC: { name: 'Delhi', note: 'ROC Delhi-II, a separate code since February 2026.' },
   DL: { name: 'Delhi' },
