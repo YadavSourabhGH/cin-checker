@@ -31,6 +31,7 @@ p{margin:0}b{font-weight:700}
 .hero{padding:64px 0 28px;text-align:center}
 .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:18px}
 h1{font-size:clamp(2.3rem,1.6rem + 3.2vw,3.6rem)}
+@media(max-width:400px){h1{font-size:2.02rem;letter-spacing:-0.03em}}
 .lede{margin:18px auto 0;max-width:56ch;color:var(--ink-2);font-size:1.04rem}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-top:10px}
 .panel:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
@@ -67,7 +68,8 @@ h1{font-size:clamp(2.3rem,1.6rem + 3.2vw,3.6rem)}
 .pill{font-size:.76rem;font-weight:800;letter-spacing:.02em;padding:5px 12px;border-radius:999px}
 .pill--ok{color:var(--ok);background:var(--ok-soft)}
 .pill--bad{color:var(--bad);background:var(--bad-soft)}
-.num{display:flex;font-size:clamp(1.55rem,1.05rem + 2.6vw,2.7rem);font-weight:800;letter-spacing:-0.01em;line-height:1.12;font-variant-numeric:tabular-nums;overflow-x:auto;padding-bottom:3px}
+.num{display:flex;font-size:clamp(1.55rem,1.05rem + 2.6vw,2.7rem);font-weight:800;letter-spacing:-0.01em;line-height:1.16;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.num::-webkit-scrollbar{height:0;width:0}
 .num__seg{padding:0 .1em;white-space:nowrap;border-radius:8px}
 .num__seg:first-child{padding-left:0}
 .num__seg[data-part]:hover{background:var(--accent-soft);color:var(--accent)}
@@ -108,7 +110,7 @@ h1{font-size:clamp(2.3rem,1.6rem + 3.2vw,3.6rem)}
 .foot__inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .foot__built,.foot__meta{font-size:.84rem;color:var(--ink-3)}
 @media(max-width:800px){.parts{grid-template-columns:repeat(2,1fr)}.limits__grid{grid-template-columns:1fr}}
-@media(max-width:600px){.wrap{width:min(960px,100% - 32px)}.hero{padding:44px 0 20px}.top__nav a{display:none}.facts{grid-template-columns:1fr}.entry{padding:16px 16px 18px}.num{font-size:1.34rem;letter-spacing:-0.02em}.num__seg{padding:0 .06em}.summary__counts{font-size:.84rem}}
+@media(max-width:600px){.wrap{width:min(960px,100% - 32px)}.hero{padding:44px 0 20px}.top__nav a{display:none}.facts{grid-template-columns:1fr}.entry{padding:16px 16px 18px}.num{font-size:1.5rem;letter-spacing:-0.02em}.num__seg{padding:0 .05em}.summary__counts{font-size:.84rem}}
 
 /* Dark. Same page, same layout, lights off. */
 :root[data-theme='dark']{
