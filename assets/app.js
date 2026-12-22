@@ -1,4 +1,4 @@
-import { parseAll, toCsv, MAX_ENTRIES } from './cin.js?v=4';
+import { parseAll, toCsv, MAX_ENTRIES } from './cin.js?v=5';
 
 const input = document.getElementById('numbers');
 const form = document.getElementById('form');
@@ -154,6 +154,8 @@ function grow() {
 function updateCount() {
   const lines = input.value.split(/[\n\r,;\t]+/).filter((line) => line.trim()).length;
   count.textContent = String(lines);
+  const word = document.getElementById('count-word');
+  if (word) word.textContent = lines === 1 ? 'number' : 'numbers';
 }
 
 let timer = null;
