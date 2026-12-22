@@ -396,6 +396,7 @@ h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.1rem); letter-spacing: -0.04em; 
   border-top: 1px solid var(--line);
 }
 .fact { display: grid; gap: 3px; padding: 2px 6px 2px 0; border-radius: 8px; transition: background 120ms ease; }
+.fact--wide { grid-column: 1 / -1; }
 .fact.is-lit { background: var(--accent-soft); }
 .fact dt {
   font-size: 0.68rem;

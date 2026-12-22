@@ -57,7 +57,7 @@ function facts(entry) {
   if (!entry.fields.length) return '';
   const rows = entry.fields
     .map(
-      (field) => `<div class="fact" data-part="${field.part}">
+      (field) => `<div class="fact${field.wide ? ' fact--wide' : ''}" data-part="${field.part}">
         <dt>${field.label}</dt>
         <dd>${field.value}${field.note ? `<span class="fact__note">${field.note}</span>` : ''}</dd>
       </div>`,
