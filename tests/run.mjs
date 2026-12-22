@@ -217,7 +217,7 @@ check('the activity code is shown but the industry is not guessed', () => {
   const r = p('U72900MH2016PTC281055');
   const activity = r.fields.find((f) => f.part === 'activity');
   eq(activity.value, '72900');
-  eq(activity.note.includes('does not name the industry'), true);
+  eq(activity.note.includes('industry is not read from it'), true);
 });
 
 check('csv has one row per entry plus a header', () => {
