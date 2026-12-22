@@ -243,7 +243,7 @@ function cinResult(value, raw, line, today) {
       value: `${year}, ${plural(ageInYears(Number(year), today), 'year')} ago`,
       part: 'year',
     });
-    fields.push({ label: 'Registration number', value: registration, part: 'registration' });
+    fields.push({ label: 'Registration', value: registration, part: 'registration' });
     // The activity code carries a line of explanation, so it sits on a row of its own.
     fields.push({
       label: 'Activity code',
