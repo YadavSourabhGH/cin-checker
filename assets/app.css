@@ -109,12 +109,14 @@ b { font-weight: 600; }
 .top__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand__mark { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; }
-.brand__mark i { display: block; background: var(--accent); border-radius: 2px; }
-.brand__mark i:nth-child(1) { width: 3px; height: 10px; }
-.brand__mark i:nth-child(2) { width: 9px; height: 18px; }
-.brand__mark i:nth-child(3) { width: 4px; height: 13px; }
-.brand__mark i:nth-child(4) { width: 7px; height: 7px; }
+.brand__mark { display: inline-flex; gap: 2px; align-items: center; height: 16px; }
+.brand__mark i { display: block; height: 12px; background: var(--accent); border-radius: 1px; }
+.brand__mark i:nth-child(1) { width: 2px; }
+.brand__mark i:nth-child(2) { width: 7px; }
+.brand__mark i:nth-child(3) { width: 3px; }
+.brand__mark i:nth-child(4) { width: 5px; }
+.brand__mark i:nth-child(5) { width: 2px; }
+.brand__mark i:nth-child(6) { width: 8px; }
 .brand__name { font-weight: 600; letter-spacing: -0.01em; }
 
 .top__nav { display: flex; align-items: center; gap: 4px; }
@@ -150,13 +152,17 @@ b { font-weight: 600; }
 
 /* Hero */
 
-.hero {
-  position: relative;
-  padding: 76px 0 44px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 10.5v7M10.5 14h7' stroke='%238b5cf6' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E");
+.hero { position: relative; padding: 76px 0 44px; }
+/* The plus-mark texture from the FileSure site, faded out before it reaches the copy. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 10.5v7M10.5 14h7' stroke='%238b5cf6' stroke-opacity='.3' stroke-width='1'/%3E%3C/svg%3E");
   background-position: center top;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 85%);
 }
 .hero > .wrap { position: relative; }
 
